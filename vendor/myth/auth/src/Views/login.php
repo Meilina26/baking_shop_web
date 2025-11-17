@@ -1,46 +1,83 @@
 <?= $this->extend($config->viewLayout) ?>
 <?= $this->section('main') ?>
 
-	<img src="/Img/Ellipse1.png" alt="" style="width:50%; height: 100%; position:absolute; top:0; left:0;">
-	<img src="/Img/Ellipse2.png" alt="" style="width:25%; height: 100%; position:absolute; top:0; left:0;">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gayathri:wght@100;400;700&family=Mogra&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+
+	<style>
+		body{
+			background-color: #F8F4E1;
+		}
+		.form-control{
+			background-color: #FFCFA4;
+			filter: drop-shadow(-5px 10px 1px rgba(0,0,0,25%));
+			font-family: 'Raleway';
+			font-weight: 500;
+			border: 1px solid #FFCFA4;
+			border-radius: 10px;
+			color: #543310;
+			height: auto;
+		}
+		.form-group{
+			padding: 10px 0;
+		}
+		.form-group input::placeholder{
+			color: #543310;
+		}
+		.form-group input{
+			padding-left: 45px;
+			padding-top: 10px;
+			padding-bottom: 10px;
+		}
+		.form-group img{
+			position: absolute;
+			z-index: 2;
+			transform: translateX(5%);
+		}
+	</style>
+
+	<img src="/images/Ellipse1.png" alt="" style="width:50%; height: 100%; position:absolute; top:0; left:0;">
+	<img src="/images/Ellipse2.png" alt="" style="width:25%; height: 100%; position:absolute; top:0; left:0;">
 <div class="container">
 	<div class="row" style="justify-content: flex-end;align-items: center;height: 80vh;">
 		<div class="col-sm-6">
-			<div class="card">
-				<h2 class="card-header"><?=lang('Auth.loginTitle')?></h2>
+			<div>
+				<h1 style='font-family: "Mogra"; font-weight: 700; color: #543310; text-align: center;'>Bonjour!</h1>
+				<p style='font-family: "Gayathri"; text-align:center;'>Log into your account to continue</p>
 				<div class="card-body">
 
 					<?= view('Myth\Auth\Views\_message_block') ?>
 
-					<form action="<?= url_to('login') ?>" method="post">
+					<form style='display: flex; flex-direction: column;' action="<?= url_to('login') ?>" method="post">
 						<?= csrf_field() ?>
 
 <?php if ($config->validFields === ['email']): ?>
 						<div class="form-group">
-							<label for="login"><?=lang('Auth.email')?></label>
 							<input type="email" class="form-control <?php if (session('errors.login')) : ?>is-invalid<?php endif ?>"
-								   name="login" placeholder="<?=lang('Auth.email')?>">
+								   name="login" placeholder="Email or Phone Number">
 							<div class="invalid-feedback">
 								<?= session('errors.login') ?>
 							</div>
 						</div>
 <?php else: ?>
 						<div class="form-group">
-							<label for="login"><?=lang('Auth.emailOrUsername')?></label>
+							<img src="/images/Contacts.svg" alt="">
 							<input type="text" class="form-control <?php if (session('errors.login')) : ?>is-invalid<?php endif ?>"
-								   name="login" placeholder="<?=lang('Auth.emailOrUsername')?>">
+								   name="login" placeholder="Email or Phone Number">
 							<div class="invalid-feedback">
 								<?= session('errors.login') ?>
 							</div>
 						</div>
-<?php endif; ?>
-
+						<?php endif; ?>
+						
 						<div class="form-group">
-							<label for="password"><?=lang('Auth.password')?></label>
-							<input type="password" name="password" class="form-control  <?php if (session('errors.password')) : ?>is-invalid<?php endif ?>" placeholder="<?=lang('Auth.password')?>">
-							<div class="invalid-feedback">
-								<?= session('errors.password') ?>
-							</div>
+							<img src="/images/Icon.svg" style='transform: translateY(50%) translateX(10%)' >
+							<input type="password" name="password" class="form-control  <?php if (session('errors.password')) : ?>is-invalid<?php endif ?>" placeholder="Password">
+								<div class="invalid-feedback">
+									<?= session('errors.password') ?>
+								</div>
 						</div>
 
 <?php if ($config->allowRemembering): ?>
@@ -54,7 +91,7 @@
 
 						<br>
 
-						<button type="submit" class="btn btn-primary btn-block"><?=lang('Auth.loginAction')?></button>
+						<button type="submit" style='background-color: #6C1111; border: 1px solid #6C1111; color:white; border-radius: 20px; padding: 5px 50px; font-size: 20px; margin: 0 auto; '>LOG IN</button>
 					</form>
 
 					<hr>

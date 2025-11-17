@@ -1,4 +1,4 @@
-<?= $this->include('layout/header'); ?>
+<?= $this->include('layout/header1'); ?>
 
 <!-- ===== Hero Section ===== -->
 <section class="hero">
@@ -27,4 +27,4 @@
   </div>
 </section>
 
-<?= $this->include('layout/footer'); ?>
+<?= $this->include('layout/footer1'); ?>
