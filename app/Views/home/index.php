@@ -1,34 +1,33 @@
-<!-- ===== HERO SECTION ===== -->
-<section class="hero-box">
-    <div class="hero-content">
-        <h1 class="hero-title">Baking Shop</h1>
-        <p class="hero-subtitle">Premium Bakery</p>
-        <p class="hero-desc">
-            We bake & provide all kinds of fresh bakery products made from
-            high-quality ingredients every single day.
+<!--  BG IMG  -->
+<section class="home">
+    <div class="home-content">
+        <h1 class="home-title">Baking Shop</h1>
+        <p class="home-subtitle">Quality Ingredients for Perfect Results</p>
+        <p class="home-desc">
+            We provide a complete range of baking tools and high-quality ingredients to support your perfect creations every day
         </p>
-        <a href="<?= base_url('/product') ?>" class="hero-btn">Login</a>
+        <a href="<?= base_url('/login') ?>" class="home-btn">Login</a>
     </div>
 </section>
 
-<!-- ===== Banner (Carousel) ===== -->
+<!-- IKLAN  -->
 <section class="banner">
 
   <div class="carousel-container">
     <div class="container"></div>
     <div class="carousel">
       <div class="item" id="slide1">
-        <img src="<?= base_url('images/banner-bakery.jpg') ?>">
+        <img src="<?= base_url('images/cobaan2.jpg') ?>">
       </div>
       <div class="item" id="slide2">
-        <img src="<?= base_url('images/hero-bg.jpg') ?>">
+        <img src="<?= base_url('images/iklan2.jpg') ?>">
       </div>
       <div class="item" id="slide3">
-        <img src="<?= base_url('images/banner-bakery.jpg') ?>">
+        <img src="<?= base_url('images/iklan3.jpg') ?>">
       </div>
     </div>
 
-    <!-- TITIK -->
+    <!-- TITIK 3 -->
     <div class="dots">
   <span class="dot"></span>
   <span class="dot"></span>
@@ -39,24 +38,36 @@
   </div>
 </section>
 
-<!-- ===== Recommendation ===== -->
+<!-- Product Recommendation -->
 <section class="recommendation">
-  <h2>Recommendation</h2>
-  <div class="product-grid">
-    <?php if (!empty($produk)): ?>
-  <?php foreach ($produk as $p): ?>
-    <div class="card">
-      <img src="<?= base_url('images/' . $p['img']) ?>" alt="<?= esc($p['nama']) ?>">
-      <h4><?= esc($p['nama']) ?></h4>
-      <a href="<?= base_url('produk/detail/' . $p['id']) ?>" class="btn btn-dark btn-sm">View</a>
+    <h2>RECOMENDATIONS</h2>
+
+    <!-- Row 1 -->
+    <div class="product-row">
+        <?php foreach($produk_row1 as $p): ?>
+            <?php $img = trim(explode(',', $p['img'])[0]); ?>
+            <div class="card">
+                <img src="<?= base_url('images/' . $img) ?>" alt="<?= esc($p['nama_barang']) ?>">
+                <h4><?= esc($p['nama_barang']) ?></h4>
+                <a href="<?= base_url('produk/detail/' . $p['ID']) ?>" class="btn btn-dark btn-sm">View</a>
+            </div>
+        <?php endforeach; ?>
     </div>
-  <?php endforeach; ?>
-<?php else: ?>
-  <p>Tidak ada produk tersedia.</p>
-<?php endif; ?>
-  </div>
+
+    <!-- Row 2 -->
+    <div class="product-row">
+        <?php foreach($produk_row2 as $p): ?>
+            <?php $img = trim(explode(',', $p['img'])[0]); ?>
+            <div class="card">
+                <img src="<?= base_url('images/' . $img) ?>" alt="<?= esc($p['nama_barang']) ?>">
+                <h4><?= esc($p['nama_barang']) ?></h4>
+                <a href="<?= base_url('produk/detail/' . $p['ID']) ?>" class="btn btn-dark btn-sm">View</a>
+            </div>
+        <?php endforeach; ?>
+    </div>
 </section>
 
+        <!-- JS SLIDE IKLAS -->
 <script>
 const carousel = document.querySelector('.carousel');
 const dots = document.querySelectorAll('.dot');

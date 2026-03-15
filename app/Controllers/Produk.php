@@ -6,44 +6,82 @@ use App\Models\ProdukModel;
 class Produk extends BaseController
 {
     public function index()
+{
+    $produkModel = new ProdukModel();
+    $allProduk = $produkModel->findAll();
+
+    // Bagi produk menjadi 4 baris, masing-masing 4 item
+   $rows = array_chunk($allProduk, 8); // 8 produk per baris
+$data['rows'] = $rows;
+
+
+    return view('layout/header')
+         . view('produk/index', $data)
+         . view('layout/footer');
+}
+
+
+
+    public function detail($ID)
     {
         $produkModel = new ProdukModel();
-        $data['produk'] = $produkModel->findAll();
+        $barang = $produkModel->find($ID);
 
-        return view('layout/header')
-             . view('produk/index', $data)
-             . view('layout/footer');
-    }
-
-    public function detail($id)
-    {
-        $produkModel = new ProdukModel();
-        $produk = $produkModel->find($id);
-
-        if (!$produk) {
+        if (!$barang) {
             throw new \CodeIgniter\Exceptions\PageNotFoundException("Produk tidak ditemukan");
         }
 
-        $data['produk'] = $produk;
+        if (!empty($barang['img'])) {
+            $gambar = explode(',', $barang['img']);
+        } else {
+            $gambar = []; // jika tidak ada gambar
+        }
 
-        return view('layout/header')
-             . view('produk/detail', $data)
-             . view('layout/footer');
+        $data['barang'] = $barang;
+        $data['gambar'] = $gambar;
+
+        return view('produk/detail', $data);
+             
     }
+
     public function search()
+    {
+    $keyword = $this->request->getGet('keyword');
+
+    $produkModel = new ProdukModel();
+
+    // Ambil produk hasil pencarian
+    $hasil = $produkModel
+        ->like('nama_barang', $keyword)
+        ->findAll();
+
+    // BUAT DALAM BENTUK $rows (SAMA DENGAN INDEX)
+    $rows = array_chunk($hasil, 8);
+
+    $data['rows'] = $rows;
+    $data['keyword'] = $keyword;
+
+    return view('layout/header')
+        . view('produk/index', $data)
+        . view('layout/footer');
+    }
+    public function searchAjax()
     {
         $keyword = $this->request->getGet('keyword');
 
         $produkModel = new ProdukModel();
 
-        $data['produk'] = $produkModel
-            ->like('nama', $keyword)
+        $hasil = $produkModel
+            ->like('nama_barang', $keyword)
             ->findAll();
 
-        return view('layout/header')
-            . view('produk/index', $data)
-            . view('layout/footer');
+        $rows = array_chunk($hasil, 8);
+
+        $data['rows'] = $rows;
+
+        return view('produk/list', $data);
     }
+
 
 
 }
